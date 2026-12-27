@@ -18,7 +18,7 @@ Claude Code works fast, and mostly out of sight. TraceCoach reads the traces it 
 - **What did it use up?** The price of each step, and what filled your 5-hour and weekly limits.
 - **How to do better?** Concrete advice drawn from your own conversations. You accept it or not, and you can undo it.
 
-Free and open source, in English and French. It sends nothing: [no account, no telemetry](#privacy).
+Free and open source, in English and French. Your traces are analyzed on your computer: [no TraceCoach account, no telemetry](#privacy).
 
 > **Beta.** It is tested and used every day, but it is young: something may break or change. [Tell us](https://github.com/mahjoub10/tracecoach/issues) what goes wrong.
 >
@@ -147,10 +147,10 @@ The plugin also warns you when a conversation gets heavy (100k, 200k and 400k to
 
 ## Privacy
 
-- **Everything stays on your computer.** No telemetry, no account, no outside address. The page is only served to you, on `127.0.0.1`.
+- **The analysis is local.** No TraceCoach account, no telemetry. The page is only served to you, on `127.0.0.1`.
 - **Your conversations are read, never changed.** Your configuration only changes when you accept a fix.
-- **Recognisable passwords and keys are hidden** in the texts shown. This is a help, not a guarantee.
-- Claude Code itself still talks to Anthropic, as usual, including when TraceCoach asks it for your limits.
+- **Some features go through Claude Code, which talks to Anthropic.** The `/coach:` commands give it figures and short excerpts of your messages and commands. _Analysis by Claude_ also gives it the titles of your conversations and lets it read the project folder. _Try_ and the requests you send from the page start Claude too. TraceCoach also asks it for your limits, without calling a model.
+- **Recognisable passwords and keys are hidden** in the texts shown. This is a help, not a guarantee. If you turn on full texts in the settings, nothing is hidden: secrets can appear as they are.
 
 What is read and written, in detail: [SECURITY.md](SECURITY.md).
 

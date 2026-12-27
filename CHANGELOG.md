@@ -11,4 +11,4 @@ First public version.
 - Requests to Claude from the page, with each action to allow or refuse.
 - `coach` plugin for Claude Code: `/coach:open`, `review`, `limits`, `replay`, `find`, `fix`, `remember`, `challenge`, `learn`, `settings`, and reminders that cost no token.
 - Extension for VS Code and Cursor.
-- In English and French, on macOS, Linux and Windows. Nothing is sent: everything stays on the computer.
+- In English and French, on macOS, Linux and Windows. The analysis is local, with no telemetry.

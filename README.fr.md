@@ -18,7 +18,7 @@ Claude Code va vite, et presque tout se passe hors de ta vue. TraceCoach lit les
 - **Qu'est-ce que ça a consommé ?** Le prix de chaque étape, et ce qui a rempli tes limites de 5 heures et de la semaine.
 - **Comment faire mieux ?** Des conseils concrets, tirés de tes propres conversations. Tu les acceptes ou non, et tu peux les annuler.
 
-Gratuit et open source, en français et en anglais. Il n'envoie rien : [pas de compte, pas de télémétrie](#vie-privée).
+Gratuit et open source, en français et en anglais. Tes traces sont analysées sur ton ordinateur : [pas de compte TraceCoach, pas de télémétrie](#vie-privée).
 
 > **Version bêta.** L'outil est testé et utilisé tous les jours, mais il est jeune : quelque chose peut casser ou changer. [Dis-nous](https://github.com/mahjoub10/tracecoach/issues) ce qui ne va pas.
 >
@@ -141,10 +141,10 @@ Le plugin te prévient aussi quand une conversation devient lourde (100 k, 200 k
 
 ## Vie privée
 
-- **Tout reste sur ton ordinateur.** Pas de télémétrie, pas de compte, aucune adresse extérieure. La page n'est servie qu'à toi, sur `127.0.0.1`.
+- **L'analyse est locale.** Pas de compte TraceCoach, pas de télémétrie. La page n'est servie qu'à toi, sur `127.0.0.1`.
 - **Tes conversations sont lues, jamais modifiées.** Ta configuration change seulement quand tu acceptes une correction.
-- **Les mots de passe et clés reconnaissables sont masqués** dans les textes affichés. C'est une aide, pas une garantie.
-- Claude Code, lui, parle toujours à Anthropic, comme d'habitude, y compris quand TraceCoach lui demande tes limites.
+- **Certaines fonctions passent par Claude Code, qui communique avec Anthropic.** Les commandes `/coach:` lui donnent des chiffres et de courts extraits de tes messages et commandes. « Analyse par Claude » lui donne aussi les titres de tes conversations et le laisse lire le dossier du projet. « Essayer » et les demandes envoyées depuis la page lancent Claude aussi. TraceCoach lui demande aussi tes limites, sans appeler de modèle.
+- **Les mots de passe et clés reconnaissables sont masqués** dans les textes affichés. C'est une aide, pas une garantie. Si tu actives les textes complets dans les réglages, rien n'est masqué : des secrets peuvent apparaître en clair.
 
 Ce qui est lu et écrit, en détail : [SECURITY.md](SECURITY.md) (en anglais).
 
