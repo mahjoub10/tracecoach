@@ -1,0 +1,109 @@
+/* Limits and usage */
+.limits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 18px;
+}
+.limit {
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  display: grid;
+  gap: 7px;
+  align-content: start;
+}
+.limit h3 {
+  font-weight: 500;
+  color: var(--muted);
+}
+.split {
+  display: flex;
+  gap: 2px;
+  height: 18px;
+}
+.split i {
+  min-width: 3px;
+}
+.split i:first-child {
+  border-radius: 5px 0 0 5px;
+}
+.split i:last-child {
+  border-radius: 0 5px 5px 0;
+}
+.cause-reread {
+  background: var(--agent);
+}
+.cause-cold {
+  background: var(--llm);
+}
+.cause-write {
+  background: var(--tool);
+}
+.cause-output {
+  background: var(--mcp);
+}
+.cause-search {
+  background: var(--fifth);
+}
+.causes > li {
+  display: grid;
+  grid-template-columns: 12px 44px minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.causes .key {
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 3px;
+}
+.causes p {
+  max-width: 74ch;
+}
+.bars {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.bars figcaption strong {
+  font-size: 18px;
+}
+.plot {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  height: 130px;
+  border-bottom: 1px solid var(--line);
+}
+.slot {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.slot i {
+  width: 100%;
+  max-width: 34px;
+  background: var(--agent);
+  border-radius: 4px 4px 0 0;
+  opacity: 0.55;
+}
+.slot.on i {
+  opacity: 1;
+}
+.axis {
+  display: flex;
+  gap: 2px;
+  font-size: 11px;
+}
+.axis span {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: nowrap;
+  text-align: center;
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+}

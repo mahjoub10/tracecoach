@@ -1,0 +1,138 @@
+/* Messages, steps and files */
+.turn-group {
+  display: grid;
+  gap: 8px;
+}
+.turn,
+.compact {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+}
+.compact {
+  border-style: dashed;
+  border-color: var(--line);
+  padding: 8px 14px;
+}
+.compact .answer {
+  padding-top: 8px;
+}
+.turn > summary {
+  display: grid;
+  grid-template-columns: 26px 46px minmax(0, 1fr) auto 110px 72px;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 14px;
+}
+.turn > ul {
+  padding: 4px 14px 10px;
+  border-top: 1px solid var(--hairline);
+}
+.turn time,
+.step time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+  padding: 5px 0;
+  font-size: 12.5px;
+}
+.step strong {
+  flex: 1 1 56px;
+  min-width: 56px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.step .num {
+  min-width: 52px;
+}
+.step.running strong {
+  color: var(--accent);
+}
+.step.failed .tag {
+  border-color: var(--critical);
+  color: var(--error-ink);
+}
+/* Unfolds the input and the output. */
+.detail {
+  flex: 0 0 100%;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 2px 4px 2px 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 11.5px / 1.5 var(--mono);
+}
+.detail:hover {
+  color: var(--accent);
+}
+.detail .icon {
+  width: 13px;
+  height: 13px;
+  transform: rotate(-90deg);
+}
+.detail[aria-expanded="true"] .icon {
+  transform: none;
+}
+.call-preview {
+  flex: 0 0 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 5px;
+  margin: 4px 0 8px;
+  padding: 10px 12px;
+  background: var(--page);
+  border-radius: 8px;
+}
+.call-preview > div,
+.call-preview pre {
+  width: 100%;
+}
+.call-preview h4,
+.call-block h4 {
+  margin: 0;
+  font-size: 12.5px;
+}
+.call-preview pre,
+.call-block pre {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--surface);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* Room enough here: one scroll bar only. */
+.call-block pre {
+  max-height: none;
+}
+.call-preview pre.failed {
+  border-color: var(--critical);
+}
+.call-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.stack {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+}
+.stack i {
+  border-radius: 0 3px 3px 0;
+}
+.stack .reads {
+  background: var(--agent);
+}
+.stack .edits {
+  background: var(--llm);
+}

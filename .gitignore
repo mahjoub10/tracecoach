@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+.env
+*.log
+vscode/dist/
+vscode/LICENSE
+vscode/icon.png
+*.vsix

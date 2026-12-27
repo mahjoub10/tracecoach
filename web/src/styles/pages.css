@@ -1,0 +1,219 @@
+/* Pages */
+.page {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 26px 28px 60px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.page.wide {
+  max-width: 1400px;
+}
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.page-head > div:first-child {
+  flex: 1 1 320px;
+}
+.page-head p {
+  max-width: 68ch;
+  margin-top: 4px;
+}
+.block {
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  align-content: start;
+}
+.block > p {
+  max-width: 82ch;
+}
+.stale > .block + .block,
+.page > div > .block + .block,
+.columns .block + .block {
+  margin-top: 18px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.notice {
+  padding: 10px 14px;
+  border: 1px solid var(--warning);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--warning) 10%, var(--surface));
+}
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-self: start;
+  padding: 2px;
+  gap: 2px;
+  background: var(--track);
+  border-radius: 8px;
+}
+.segmented button {
+  border: 0;
+  background: none;
+  padding: 4px 12px;
+  border-radius: 6px;
+}
+.segmented button[aria-pressed="true"] {
+  background: var(--thumb);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
+}
+.badge {
+  white-space: nowrap;
+}
+.badge i {
+  margin-right: 6px;
+  font-style: normal;
+  color: var(--status);
+}
+.good {
+  --status: var(--good);
+}
+.badge.warn {
+  color: inherit;
+  --status: var(--warning);
+}
+.bad {
+  --status: var(--critical);
+}
+.unknown {
+  --status: var(--muted);
+}
+.meter {
+  height: 8px;
+  background: var(--hairline);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  background: var(--agent);
+  border-radius: 0 4px 4px 0;
+}
+.meter.warn i {
+  background: var(--warning);
+}
+.meter.bad i {
+  background: var(--critical);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--muted);
+}
+th.num {
+  text-align: right;
+}
+th,
+td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: top;
+}
+tr:last-child > td {
+  border-bottom: 0;
+}
+td.wide {
+  width: 26%;
+  min-width: 90px;
+  vertical-align: middle;
+}
+td.name {
+  overflow-wrap: anywhere;
+  min-width: 160px;
+}
+td ul {
+  margin-top: 4px;
+  color: var(--muted);
+  display: grid;
+  gap: 4px;
+}
+.facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.facts > div:last-child {
+  border: 0;
+}
+.facts dt {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.facts dd {
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.rows > li + li {
+  border-top: 1px solid var(--hairline);
+}
+.rows button {
+  width: 100%;
+  display: flex;
+  gap: 14px;
+  padding: 9px 4px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+.rows button.link {
+  width: auto;
+}
+.rows .excerpt {
+  flex: 1;
+}
+.rows button:hover strong {
+  color: var(--accent);
+}
+.rows .num {
+  min-width: 64px;
+}
+.locked {
+  max-width: 480px;
+  margin: 15vh auto 0;
+  padding: 0 20px;
+}
+/* Above the page, without pushing the live view out of the screen. */
+main:has(> .offline) {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+}
+main:has(> .offline) > .page {
+  width: 100%;
+}
+.offline {
+  margin: 10px 14px;
+}
+/* Room kept for what is on its way: the page moves less when it arrives. */
+.columns .block:has(> .empty) {
+  min-height: 190px;
+}

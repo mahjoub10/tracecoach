@@ -1,0 +1,35 @@
+/* Colours checked for contrast and colour blindness, in both themes. */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f6f7f9, #101113);
+  --surface: light-dark(#ffffff, #191a1d);
+  --raised: light-dark(#ffffff, #222327);
+  --ink: light-dark(#191919, #efefef);
+  --muted: light-dark(#5f6368, #a0a3a8);
+  --track: light-dark(#e5e7ea, #0c0d0f);
+  --thumb: light-dark(#ffffff, #3a3d44);
+  --hairline: light-dark(#e5e7ea, #2c2e33);
+  --line: light-dark(#a7abb2, #62666e);
+  --accent: light-dark(#1b6cc9, #6aabf1);
+  --fill: light-dark(#1b6cc9, #2470c9);
+  --tint: light-dark(#e6f0fb, #15293f);
+  --agent: light-dark(#257de0, #338ced);
+  --llm: light-dark(#f47230, #e76624);
+  --tool: light-dark(#00b894, #00a888);
+  --mcp: light-dark(#f2a600, #d28e05);
+  --user: #8a8d93;
+  --fifth: light-dark(#ee7fac, #e24d8b);
+  --good: #0aac23;
+  --warning: light-dark(#e09b00, #fbb315);
+  --critical: #dc3c3d;
+  --warn-ink: light-dark(#8a5a00, #fbc34d);
+  --error-ink: light-dark(#b42324, #f08a8b);
+  --radius: 10px;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+[data-theme="light"] {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}

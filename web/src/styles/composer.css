@@ -1,0 +1,85 @@
+/* Writing to Claude: request, step-by-step replay, questions to answer */
+.composer {
+  padding: 10px 18px 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* a long folder name is cut instead of widening the page */
+  gap: 8px;
+}
+.composer-line {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.switch i {
+  width: 28px;
+  height: 16px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--muted);
+}
+.switch i::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--surface);
+  transition: transform 0.15s;
+}
+.switch[aria-checked="true"] i {
+  background: var(--accent);
+}
+.switch[aria-checked="true"] i::before {
+  transform: translateX(12px);
+}
+.composer textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+}
+.composer-place button {
+  max-width: 100%;
+  min-width: 0;
+}
+.replay {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px 9px;
+}
+.replay input {
+  flex: 1;
+  min-width: 80px;
+}
+.replay .num {
+  min-width: 62px;
+}
+.ask {
+  padding: 14px 18px;
+  border-top: 3px solid var(--warning);
+  display: grid;
+  gap: 8px;
+  max-height: 50vh;
+  overflow: auto;
+}
+.ask form {
+  display: grid;
+  gap: 8px;
+}
+.ask fieldset {
+  border: 1px solid var(--hairline);
+  border-radius: 7px;
+  padding: 8px 12px;
+  display: grid;
+  gap: 4px;
+}
+.ask pre {
+  margin: 0;
+  max-height: 28vh;
+}

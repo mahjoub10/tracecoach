@@ -1,0 +1,161 @@
+/* Small windows, and reduced motion. Last: these rules win over the others. */
+@media (max-width: 1100px) {
+  .app {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+  nav {
+    padding-inline: 5px;
+  }
+  /* Icons alone have to be guessed: the names stay, below. */
+  nav a,
+  nav button {
+    position: relative;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 7px 2px;
+    font-size: 11px;
+    line-height: 1.25;
+    text-align: center;
+  }
+  .nav-group > small,
+  nav .brand span,
+  kbd {
+    display: none;
+  }
+  .nav-group + .nav-group {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--hairline);
+  }
+  .nav-live {
+    position: absolute;
+    top: 6px;
+    right: 24px;
+  }
+  .live-body {
+    grid-template-columns: minmax(0, 1fr) 290px;
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* Too narrow for two columns: the details slide over the graph. */
+@media (max-width: 1000px) {
+  .live-body {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .live-body > aside {
+    position: absolute;
+    inset: 52px 0 0 auto;
+    z-index: 6;
+    width: min(340px, 88%);
+    background: var(--surface);
+    border-top: 1px solid var(--hairline);
+    padding-bottom: 60px;
+    box-shadow: -8px 0 24px rgb(0 0 0 / 0.14);
+  }
+  .live-tabs,
+  .replay,
+  .ask,
+  .composer {
+    position: relative;
+    z-index: 7;
+    background: var(--surface);
+  }
+}
+@media (max-width: 760px) {
+  .composer-line {
+    flex-wrap: wrap;
+  }
+  .composer textarea {
+    flex: 1 0 100%;
+  }
+  .app {
+    height: auto;
+    min-height: 100vh;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Under the thumb, always there; the page keeps room for it at its end. */
+  .tab-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 8;
+    flex-direction: row;
+    gap: 0;
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+    border-right: 0;
+    border-top: 1px solid var(--hairline);
+    overflow: visible;
+  }
+  .tab-bar > a,
+  .tab-bar > button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 48px;
+  }
+  .tab-bar > .current {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .sheet {
+    width: 100%;
+    max-width: none;
+    margin: auto 0 0;
+    padding: 8px 8px calc(12px + env(safe-area-inset-bottom));
+    border-radius: 14px 14px 0 0;
+  }
+  .sheet a,
+  .sheet button {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 48px;
+    padding: 8px 14px;
+    font-size: 15px;
+  }
+  main {
+    overflow: visible;
+    padding-bottom: calc(58px + env(safe-area-inset-bottom));
+  }
+  .page {
+    padding: 18px 14px 40px;
+  }
+  .live {
+    height: auto;
+  }
+  .live-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .view {
+    flex: none;
+    height: 62vh;
+  }
+  aside {
+    border-left: 0;
+  }
+  .turn > summary {
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+  }
+  .turn > summary > time,
+  .turn > summary > .meter,
+  .turn > summary > .muted {
+    display: none;
+  }
+  .field {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .react-flow__edge.animated path {
+    animation: none !important;
+  }
+}

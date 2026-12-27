@@ -1,0 +1,9 @@
+{
+  "name": "coach",
+  "displayName": "TraceCoach",
+  "version": "1.0.0-beta.1",
+  "description": "See, understand and improve how you use Claude Code: live graph, where your limits go, step-by-step replay, search, and fixes to accept one by one. English and French.",
+  "author": { "name": "TraceCoach contributors" },
+  "license": "MIT",
+  "keywords": ["coach", "usage", "limits", "cost", "observability", "learning", "french"]
+}

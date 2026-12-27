@@ -1,0 +1,12 @@
+{
+  "name": "tracecoach",
+  "description": "Understand Claude Code and use it better",
+  "owner": { "name": "TraceCoach contributors" },
+  "plugins": [
+    {
+      "name": "coach",
+      "source": "./plugin",
+      "description": "See, understand and improve how you use Claude Code: live graph, limits, replay, search and fixes"
+    }
+  ]
+}

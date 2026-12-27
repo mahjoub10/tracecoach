@@ -1,0 +1,62 @@
+{
+  "name": "tracecoach",
+  "displayName": "TraceCoach",
+  "description": "%description%",
+  "version": "1.0.0-beta.1",
+  "publisher": "tracecoach",
+  "license": "MIT",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "categories": [
+    "AI",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "claude code",
+    "usage",
+    "limits",
+    "cost",
+    "agents"
+  ],
+  "main": "./dist/extension.cjs",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "tracecoach.open",
+        "title": "%open%",
+        "category": "TraceCoach",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "tracecoach.openInBrowser",
+        "title": "%openInBrowser%",
+        "category": "TraceCoach"
+      }
+    ],
+    "configuration": {
+      "title": "TraceCoach",
+      "properties": {
+        "tracecoach.statusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "%statusBar%"
+        }
+      }
+    }
+  }
+}

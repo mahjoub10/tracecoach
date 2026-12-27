@@ -1,0 +1,54 @@
+{
+  "name": "tracecoach",
+  "version": "1.0.0-beta.1",
+  "description": "See, understand and improve how you use Claude Code: live graph, where your limits go, and a coach plugin.",
+  "keywords": [
+    "claude",
+    "claude-code",
+    "claude-code-plugin",
+    "usage",
+    "cost",
+    "observability",
+    "coach"
+  ],
+  "license": "MIT",
+  "author": "TraceCoach contributors",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "tracecoach": "plugin/dist/coach.mjs"
+  },
+  "files": [
+    "plugin/dist"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "start": "node src/cli.ts serve",
+    "bundle": "tsc && vite build && vite build -c vite.engine.config.ts && vite build -c vite.engine.config.ts --mode statusline",
+    "extension": "npm run bundle && vite build -c vite.extension.config.ts && cd vscode && npx --yes @vscode/vsce@4 package --no-dependencies --allow-missing-repository --out tracecoach.vsix",
+    "test": "vitest run",
+    "test:browser": "npm run bundle && vitest run -c vitest.browser.config.ts",
+    "screenshots": "npm run bundle && vitest run -c vitest.browser.config.ts --mode screenshots",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "check": "npm run lint && npm run bundle && npm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^26.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/vscode": "1.101.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@xyflow/react": "^13.1.0",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

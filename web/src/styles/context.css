@@ -1,0 +1,113 @@
+/* Context window */
+.part-start,
+.slot .part-start {
+  background: var(--user);
+}
+.part-summary,
+.slot .part-summary {
+  background: var(--fifth);
+}
+.part-messages,
+.slot .part-messages {
+  background: var(--agent);
+}
+.part-answers,
+.slot .part-answers {
+  background: var(--llm);
+}
+.part-results,
+.slot .part-results {
+  background: var(--tool);
+}
+/* Hatched: told apart without its colour. */
+.part-waste {
+  background: repeating-linear-gradient(135deg, var(--critical) 0 4px, color-mix(in srgb, var(--critical) 45%, var(--surface)) 4px 8px);
+}
+.context-bar {
+  display: flex;
+  gap: 2px;
+  height: 20px;
+  background: var(--track);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.context-bar i {
+  flex: none;
+  min-width: 2px;
+}
+.context-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 1px 8px;
+  border-color: var(--hairline);
+}
+.context-chip .context-bar {
+  width: 110px;
+  height: 10px;
+}
+.context-parts li {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) 64px 48px;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.context-parts li:last-child {
+  border: 0;
+}
+.context-parts .key {
+  width: 12px;
+  height: 12px;
+  margin-top: 5px;
+  border-radius: 3px;
+}
+.context-parts small,
+.context-items small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.context-items li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+}
+.command {
+  flex-wrap: nowrap;
+  margin-top: 6px;
+}
+.command code {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  background: var(--page);
+  border: 1px solid var(--hairline);
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+.slot.stacked {
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1px;
+  opacity: 0.5;
+}
+.slot.stacked.on {
+  opacity: 1;
+}
+.slot.stacked i {
+  flex: none;
+  opacity: 1;
+  border-radius: 0;
+}
+.slot.fall {
+  border-left: 1px dashed var(--muted);
+}
+.axis .first {
+  justify-content: flex-start;
+}
+.axis .last {
+  justify-content: flex-end;
+}
